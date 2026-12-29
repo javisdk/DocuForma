@@ -1,0 +1,45 @@
+const globals = [
+  "localStorage",
+  "window",
+  "document",
+  "navigator",
+  "location",
+  "fetch",
+  "setInterval",
+  "setTimeout",
+  "clearInterval",
+  "clearTimeout",
+  "AbortController",
+  "AbortSignal",
+  "FormData",
+  "DataTransfer",
+  "Option",
+  "URL",
+  "URLSearchParams",
+  "matchMedia",
+  "confirm",
+  "console",
+  "sessionStorage",
+];
+
+export default [
+  {
+    files: ["web/static/*.js"],
+    languageOptions: {
+      sourceType: "script",
+      globals: Object.fromEntries(globals.map((name) => [name, "readonly"])),
+    },
+    rules: {
+      "no-unused-vars": "error",
+      "no-undef": "error",
+      "no-dupe-keys": "error",
+      "no-empty": "error",
+      "no-unreachable": "error",
+      "no-constant-condition": "error",
+      "no-fallthrough": "error",
+      "no-redeclare": "error",
+      "no-unsafe-finally": "error",
+      "no-async-promise-executor": "error",
+    },
+  },
+];

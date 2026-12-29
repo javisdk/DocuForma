@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5fa" id="meta-theme-color">
+  <title>DocuForma · Documentos con tus plantillas</title>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Lucide · assets/lucide-LICENSE.txt -->
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="library-big" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1" /><path d="M7 3v18" /><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol>
+  <symbol id="server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+  <symbol id="calendar-clock" viewBox="0 0 24 24"><path d="M16 2v3" /><path d="M17 15.5v1.7l1 .625" /><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /><path d="M3 9h9.873" /><path d="M8 2v3" /><circle cx="17" cy="17" r="5" /></symbol>
+  <symbol id="calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol>
+  <symbol id="layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+  <symbol id="files" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></symbol>
+  <symbol id="file-check" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+  <symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" /></symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+  <symbol id="network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></symbol>
+  <symbol id="check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5" /><path d="m22 10-7.5 7.5L13 16" /></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" /></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><path d="M12 20v2" /><path d="M12 2v2" /><path d="M17 20v2" /><path d="M17 2v2" /><path d="M2 12h2" /><path d="M2 17h2" /><path d="M2 7h2" /><path d="M20 12h2" /><path d="M20 17h2" /><path d="M20 7h2" /><path d="M7 20v2" /><path d="M7 2v2" /><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></symbol>
+  <symbol id="folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
+  <symbol id="image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+  <symbol id="lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+  <symbol id="memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2" /><path d="M12 18v-2" /><path d="M16 12v-2" /><path d="M16 18v-2" /><path d="M2 11h1.5" /><path d="M20 18v-2" /><path d="M20.5 11H22" /><path d="M4 18v-2" /><path d="M8 12v-2" /><path d="M8 18v-2" /><rect x="2" y="6" width="20" height="10" rx="2" /></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+  <symbol id="panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol>
+  <symbol id="scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top-shell">
+  <div class="top">
+    <a class="brand" href="/" data-new-project aria-label="DocuForma, inicio">
+      <span class="brandmark"><svg aria-hidden="true"><use href="#mark"/></svg></span>
+      <span class="brand-name">DocuForma</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Vistas principales">
+      <button type="button" class="nav-pill active" id="nav-workflow" aria-pressed="true" aria-controls="view-workflow">
+        <svg aria-hidden="true"><use href="#file-check"/></svg>
+        <span>Informe</span>
+      </button>
+      <button type="button" class="nav-pill" id="nav-training" aria-pressed="false" aria-controls="view-training">
+        <svg aria-hidden="true"><use href="#library-big"/></svg>
+        <span>Aprendizaje</span>
+        <span class="nav-badge" id="nav-pending-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="local" title="DocuForma se ejecuta en este equipo">
+        <i></i>
+        <span>En este equipo</span>
+      </span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar entre modo oscuro y claro" title="Cambiar tema">
+        <svg aria-hidden="true" id="theme-icon-sun"><use href="#sun"/></svg>
+        <svg aria-hidden="true" id="theme-icon-moon" hidden><use href="#moon"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="open-settings" aria-label="Ajustes" title="Ajustes">
+        <svg aria-hidden="true"><use href="#gear"/></svg><span>Ajustes</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- ==================== FLUJO PRINCIPAL ==================== -->
+  <div id="view-workflow">
+    <section id="setup">
+      <p class="version-note" role="status" hidden id="version-note"><svg aria-hidden="true"><use href="#info"/></svg><span id="version-message"></span></p>
+      <div class="scene">
+        <div class="blueprint" aria-hidden="true">
+          <svg class="signals" viewBox="0 0 2172 724" aria-hidden="true">
+            <g class="ports"><circle cx="1337" cy="145" r="6"/><circle cx="1349" cy="225" r="6"/><circle cx="1361" cy="305" r="6"/><circle cx="1337" cy="380" r="6"/></g>
+            <circle class="wave" cx="2023" cy="349" r="35"/>
+            <circle class="wave" cx="2023" cy="349" r="35"/>
+            <path class="packet" d="M1568 430 C1578 476 1575 519 1575 580 Q1576 630 1525 655 L1444 695 Q1410 710 1380 700 Q1353 695 1356 653"/>
+          </svg>
+        </div>
+        <div class="scene-copy">
+          <h1>Prepara tu documento</h1>
+          <nav class="stepper" aria-label="Pasos del proyecto">
+            <span class="active" aria-current="step"><b>1</b> Subir fotos</span>
+            <i class="step-line"></i>
+            <span><b>2</b> Elegir fotos</span>
+            <i class="step-line"></i>
+            <span><b>3</b> Descargar PDF</span>
+          </nav>
+        </div>
+      </div>
+
+      <div class="prepare-layout">
+        <div class="workspace prepare-files">
+          <div class="files-title"><h2 class="panel-title"><svg aria-hidden="true"><use href="#images"/></svg> Imágenes del documento</h2><span id="summary-photos"></span></div>
+          <div class="dropzone photo-zone" id="photo-dropzone">
+            <div class="upload-art" aria-hidden="true">
+              <span><svg aria-hidden="true"><use href="#upload"/></svg></span>
+            </div>
+            <div id="photo-previews" hidden></div>
+            <h3 id="photo-info" role="status">Arrastra tus fotos aquí</h3>
+            <p id="photo-detail">JPG, PNG, WebP y más · Hasta 2.000 fotos</p>
+            <div class="actions">
+              <label class="outline choose dark-btn"><svg aria-hidden="true"><use href="#image-plus"/></svg> Seleccionar fotos<input id="photo-files" type="file" accept="image/*" multiple></label>
+              <label class="outline choose"><svg aria-hidden="true"><use href="#folder"/></svg> Abrir carpeta<input id="photos" type="file" webkitdirectory multiple></label>
+            </div>
+            <button type="button" class="text-btn" id="clear-photos" hidden><svg aria-hidden="true"><use href="#trash"/></svg> Quitar fotos</button>
+          </div>
+        </div>
+        <aside class="workspace project-summary" aria-labelledby="summary-title">
+          <div class="summary-head">
+            <h2 class="panel-title" id="summary-title"><svg aria-hidden="true"><use href="#files"/></svg> Documento</h2>
+          </div>
+          <div class="dropzone doc-zone" id="doc-dropzone">
+            <span class="source-icon"><svg aria-hidden="true"><use href="#file"/></svg></span>
+            <div class="doc-label">
+              <h3><span id="summary-doc">Sin plantilla</span></h3>
+              <p id="doc-info" role="status">Elige una plantilla para continuar</p>
+            </div>
+            <div class="actions">
+              <label class="outline choose">Elegir plantilla<input id="document" type="file" required accept=".pdf,.doc,.docx,.odt,.rtf,.ppt,.pptx,.odp,.jpg,.jpeg,.jfif,.png,.webp,.tif,.tiff,.bmp,.gif,.avif,.ico"></label>
+              <button type="button" class="text-btn" id="clear-doc" hidden>Quitar</button>
+            </div>
+          </div>
+
+          <details class="conversion-options" id="conversion-options" open hidden>
+            <summary>Conversión del documento</summary>
+            <div class="conversion-body">
+              <input id="mode" type="hidden" value="auto">
+              <p>En Word, pon {{Título}} donde quieras cada imagen. Si no hay marcadores, se buscan imágenes y encabezados. Los PDF se reconstruyen en Word y pueden cambiar de diseño.</p>
+              <button type="button" class="outline" id="only-convert">Solo convertir documento</button>
+            </div>
+          </details>
+
+          <div class="output-row"><span>Archivos de salida</span><strong><svg aria-hidden="true"><use href="#file-check"/></svg> PDF</strong><strong><svg aria-hidden="true"><use href="#file"/></svg> Word</strong></div>
+          <button type="button" id="summary-open-settings">
+            <svg aria-hidden="true"><use href="#sliders"/></svg><span id="summary-config"></span><svg aria-hidden="true"><use href="#chevron-right"/></svg>
+          </button>
+          <label class="switch-row learn-choice">
+            <input id="save-default" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Aprender de las fotos que elija</span>
+          </label>
+          <div class="start-block">
+            <button type="button" class="primary cta-lg" id="start" disabled aria-describedby="setup-next">
+              <span>Clasificar fotos</span> <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <p id="setup-next" role="status" class="sr-only"></p>
+            <div class="privacy"><svg aria-hidden="true"><use href="#lock-keyhole"/></svg><p id="privacy-note" role="status"></p></div>
+          </div>
+          <p id="setup-error" tabindex="-1" class="error" role="alert"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PROCESANDO ==================== -->
+    <section id="working" class="workspace work-state" hidden>
+      <div id="connection-retry" hidden>
+        <p role="alert" id="connection-message" class="error"></p>
+        <button id="resume-job" class="outline">Volver a consultar</button>
+        <a href="/" data-new-project class="text-btn">Nuevo proyecto</a>
+      </div>
+
+      <div class="proc-shell">
+        <div class="proc-topbar">
+          <div class="proc-status-chip" id="proc-status-chip">
+            <span class="proc-dot" aria-hidden="true"></span>
+            <span id="proc-status-label">En ejecución</span>
+          </div>
+          <div class="proc-meta-pills">
+            <span class="proc-engine-pill" id="proc-engine-pill">Mistral + Decider XHigh</span>
+            <span class="work-timer-pill" id="work-timer" aria-live="off">00:00</span>
+          </div>
+        </div>
+
+        <div class="proc-header">
+          <h1 id="work-title">Preparando el informe</h1>
+          <p id="job-message" role="status">Leyendo los archivos…</p>
+        </div>
+
+        <div class="proc-stage" aria-hidden="true">
+          <div class="proc-aperture">
+            <div class="proc-track" id="sorting-photos"></div>
+            <div class="proc-reticle">
+              <span class="c-tl"></span><span class="c-tr"></span>
+              <span class="c-bl"></span><span class="c-br"></span>
+              <div class="proc-beam"></div>
+            </div>
+            <div class="proc-doc-assembly">
+              <span class="doc-sheet s1"></span>
+              <span class="doc-sheet s2"></span>
+              <span class="doc-sheet s3"><svg aria-hidden="true"><use href="#file-check"/></svg></span>
+            </div>
+            <div class="proc-done-badge"><svg aria-hidden="true"><use href="#check"/></svg></div>
+          </div>
+          <div class="proc-counter" id="proc-counter" hidden>
+            <span id="proc-counter-text">0 / 0</span>
+          </div>
+        </div>
+
+        <ol class="proc-rail" id="work-steps" aria-label="Progreso por fases">
+          <li data-step="0"><span class="rail-node"></span><span class="rail-label">Lectura</span></li>
+          <li data-step="1"><span class="rail-node"></span><span class="rail-label">Mistral</span></li>
+          <li data-step="2"><span class="rail-node"></span><span class="rail-label">Decider</span></li>
+          <li data-step="3"><span class="rail-node"></span><span class="rail-label">Listo</span></li>
+        </ol>
+
+        <div class="telemetry-grid" id="telemetry-grid" aria-label="Consumo y carga en tiempo real">
+          <article class="tel-card">
+            <div class="tel-head">
+              <span class="tel-title"><svg aria-hidden="true"><use href="#memory-stick"/></svg> Memoria RAM</span>
+              <span class="tel-badge" id="tel-ram-pct">—%</span>
+            </div>
+            <div class="tel-value">
+              <strong id="tel-ram-proc">— GB</strong>
+              <span id="tel-ram-cap">/ 5,1 GB máx.</span>
+            </div>
+            <svg class="tel-spark" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area ram-area" id="spark-ram-area" d=""></path>
+              <path class="spark-line ram-line" id="spark-ram-line" d=""></path>
+            </svg>
+            <div class="tel-bar" aria-hidden="true">
+              <i class="tel-bar-fill ram-fill" id="tel-ram-bar"></i>
+            </div>
+            <div class="tel-foot">
+              <span id="tel-ram-sys">Sistema: — / — GB</span>
+              <span id="tel-ram-free">Libre: — GB</span>
+            </div>
+          </article>
+
+          <article class="tel-card">
+            <div class="tel-head">
+              <span class="tel-title"><svg aria-hidden="true"><use href="#cpu"/></svg> Carga de trabajo</span>
+              <span class="tel-badge" id="tel-cpu-threads">— hilos</span>
+            </div>
+            <div class="tel-value">
+              <strong id="tel-cpu-val">—%</strong>
+              <span id="tel-cpu-sub">CPU del sistema</span>
+            </div>
+            <svg class="tel-spark" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true">
+              <path class="spark-area cpu-area" id="spark-cpu-area" d=""></path>
+              <path class="spark-line cpu-line" id="spark-cpu-line" d=""></path>
+            </svg>
+            <div class="tel-bar" id="tel-work-bar-wrap" aria-hidden="true">
+              <i class="tel-bar-fill work-fill" id="tel-work-bar"></i>
+            </div>
+            <div class="tel-foot">
+              <span id="tel-work-progress">Esperando progreso…</span>
+              <span id="tel-cpu-load">Carga: —</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="proc-actions">
+          <button id="review-now" type="button" class="primary" hidden>Ver propuestas <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="exit-preview" type="button" class="outline" hidden>Salir de la vista previa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVISIÓN ==================== -->
+    <section id="review" hidden>
+      <nav class="stepper" aria-label="Pasos del proyecto">
+        <span class="done"><b><svg aria-hidden="true"><use href="#check"/></svg></b> Subir fotos</span>
+        <i class="step-line"></i>
+        <span class="active" aria-current="step"><b>2</b> Elegir fotos</span>
+        <i class="step-line"></i>
+        <span><b>3</b> Descargar PDF</span>
+      </nav>
+
+      <div class="review-layout">
+        <aside class="workspace slot-panel">
+          <div class="slot-panel-head">
+            <h2 class="panel-title"><svg aria-hidden="true"><use href="#panels-top-left"/></svg> Fichas</h2>
+            <span class="pct-pill" id="review-pct">0%</span>
+            <button type="button" class="outline" id="toggle-slots" aria-expanded="false" aria-controls="slot-tools slot-list slot-actions">
+              <span>Ver fichas</span><svg aria-hidden="true"><use href="#chevron-down"/></svg>
+            </button>
+          </div>
+          <p id="review-count" aria-live="polite"></p>
+          <div class="progress" role="progressbar" aria-label="Progreso de revisión de fotos" aria-valuenow="0"><i id="review-progress"></i></div>
+
+          <div class="slot-tools" id="slot-tools">
+            <label for="slot-search" class="field-title">Buscar ficha</label>
+            <div class="search-field">
+              <svg aria-hidden="true"><use href="#search"/></svg>
+              <input type="search" id="slot-search" maxlength="128" placeholder="Buscar ficha o zona…" aria-label="Buscar ficha">
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filtrar recuadros">
+              <button type="button" class="chip active" aria-pressed="true" data-filter="all">Todas</button>
+              <button type="button" class="chip" aria-pressed="false" data-filter="with_candidates">Con foto</button>
+              <button type="button" class="chip" aria-pressed="false" data-filter="pending">Pendientes</button>
+              <button type="button" class="chip" aria-pressed="false" data-filter="done">Listas</button>
+            </div>
+          </div>
+
+          <div id="slot-list"></div>
+
+          <div class="slot-panel-foot" id="slot-actions">
+            <button type="button" class="outline full-width" id="next-pending">Siguiente pendiente</button>
+            <details class="review-actions">
+              <summary>Asignar varias fotos</summary>
+              <button type="button" class="outline full-width wrap-btn" id="auto-accept">Usar las recomendaciones pendientes</button>
+            </details>
+          </div>
+        </aside>
+
+        <div class="workspace review-main" id="review-dropzone">
+          <div class="review-head">
+            <div class="review-meta-row">
+              <span class="slot-index-pill" id="slot-index-pill"></span>
+              <p id="slot-context"></p>
+            </div>
+            <h1 id="slot-title" tabindex="-1"></h1>
+            <p id="slot-guidance" hidden></p>
+          </div>
+          <div class="candidates-section-label">
+            <h2 id="choice-title">Elige una foto</h2>
+            <div class="actions">
+              <button type="button" id="unpick" class="text-btn small-btn" hidden>Quitar selección</button>
+              <label class="outline choose small-btn"><svg aria-hidden="true"><use href="#plus"/></svg> Añadir otra foto<input id="manual" type="file" accept="image/*"></label>
+            </div>
+          </div>
+          <div id="candidates" class="candidates"></div>
+          <div id="review-ready" role="status" hidden><svg aria-hidden="true"><use href="#check"/></svg> Todas las propuestas revisadas. Ya puedes generar el PDF.</div>
+          <div class="selection-tools">
+            <label class="switch-row review-training-toggle">
+              <input id="save-job-training" type="checkbox">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Guardar las fotos elegidas para aprender</span>
+            </label>
+            <span class="kbd-hint"><kbd>1</kbd>–<kbd>4</kbd> Elegir · <kbd>←</kbd><kbd>→</kbd> Navegar</span>
+          </div>
+          <p id="choice-status" class="sr-only" role="status"></p>
+          <p id="review-warning" role="status"></p>
+          <p id="review-error" class="error" role="alert"></p>
+
+          <div class="review-footer">
+            <div class="actions">
+              <button type="button" id="previous" class="outline">
+                <svg aria-hidden="true"><use href="#chevron-left"/></svg> Anterior
+              </button>
+              <button type="button" id="next" class="outline">
+                Siguiente <svg aria-hidden="true"><use href="#chevron-right"/></svg>
+              </button>
+            </div>
+            <button type="button" id="generate" class="primary" disabled>
+              <span id="generate-label">Generar informe</span> <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DESCARGA ==================== -->
+    <section id="done" class="workspace work-state done-state" hidden>
+      <div class="pulse-icon success"><svg aria-hidden="true"><use href="#check"/></svg></div>
+      <h1>Informe listo</h1>
+      <p id="done-message"></p>
+      <div class="done-stats" id="done-stats"></div>
+      <div class="actions center done-downloads">
+        <a class="primary cta-lg" id="download-pdf"><svg aria-hidden="true"><use href="#download"/></svg> <span id="pdf-label">Descargar PDF</span></a>
+        <a class="outline cta-lg" id="download-word"><svg aria-hidden="true"><use href="#file"/></svg> Descargar Word</a>
+      </div>
+      <div class="done-extra" id="done-train-box" hidden>
+        <p id="done-train-msg" class="muted-small"></p>
+        <button type="button" id="retry-save" class="outline" hidden>Reintentar guardado</button>
+        <button type="button" class="text-btn" id="open-training-from-done">
+          <svg aria-hidden="true"><use href="#calendar-clock"/></svg> Ver horario y fotos
+        </button>
+      </div>
+      <div class="actions center subtle-links">
+        <button type="button" id="back-review" class="text-btn" hidden>Volver a la revisión</button>
+        <a class="text-btn" href="/" data-new-project data-discard>Nuevo proyecto</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ENTRENAMIENTO Y SERVIDOR MCP ==================== -->
+  <div id="view-training" hidden>
+    <div class="learn-head">
+      <h1>Aprendizaje</h1>
+      <button type="button" class="outline" id="add-examples"><svg aria-hidden="true"><use href="#plus"/></svg> Añadir fotos</button>
+    </div>
+    <div id="training-alert" class="notice" hidden>
+      <span role="alert" id="training-error"></span>
+      <button type="button" id="training-retry" class="outline">Reintentar</button>
+    </div>
+    <section class="learning-overview">
+      <div class="workspace clock-panel">
+        <h2 class="panel-title"><svg aria-hidden="true"><use href="#calendar-clock"/></svg> Horario automático</h2>
+        <p>Al generar el PDF se guardan las fotos confirmadas. Si hay fotos pendientes, los tres modelos se entrenan a la hora que elijas.</p>
+        <form id="schedule-form">
+          <label class="switch-row">
+            <input id="schedule-enabled" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Cada día a las</span>
+          </label>
+          <input id="schedule-time" aria-label="Hora de entrenamiento" type="time" required value="22:00">
+          <button type="submit" class="primary" id="save-schedule">Guardar horario</button>
+        </form>
+        <p id="schedule-info" role="status"></p>
+        <p id="schedule-error" class="error" role="alert"></p>
+      </div>
+      <div class="workspace learn-state">
+        <h2 class="panel-title"><svg aria-hidden="true"><use href="#library-big"/></svg> Fotos guardadas</h2>
+        <div class="stat-grid">
+          <div><b id="tr-stat-samples">—</b><span>Fotos</span></div>
+          <div><b id="tr-stat-classes">—</b><span>Etiquetas</span></div>
+          <div><b id="tr-stat-pending">—</b><span>Pendientes</span></div>
+        </div>
+        <ul id="training-models" aria-label="Modelos locales" hidden></ul>
+        <div class="actions">
+          <button type="button" class="outline" id="btn-process-training" disabled><svg aria-hidden="true"><use href="#refresh"/></svg> Entrenar ahora</button>
+          <button type="button" class="text-btn" id="try-example">Probar una foto</button>
+        </div>
+        <p id="tr-job-status" role="status"></p>
+        <p id="trained-date" hidden></p>
+      </div>
+    </section>
+    <!-- Dataset acumulado -->
+    <section class="workspace dataset-section">
+      <div class="section-head dataset-head">
+        <div>
+          <h2 class="panel-title"><svg aria-hidden="true"><use href="#images"/></svg> Biblioteca</h2>
+          <p id="dataset-subtitle">Fotos etiquetadas listas para entrenar o ya incorporadas al modelo.</p>
+        </div>
+        <div class="dataset-controls">
+          <div class="filter-pills dataset-filter-pills" id="dataset-filters" role="group" aria-label="Filtrar fotos">
+            <button type="button" class="chip active" aria-pressed="true" data-ds-filter="all">Todas</button>
+            <button type="button" class="chip" aria-pressed="false" data-ds-filter="pending">Pendientes</button>
+            <button type="button" class="chip" aria-pressed="false" data-ds-filter="review">Por revisar</button>
+            <button type="button" class="chip" aria-pressed="false" data-ds-filter="trained">Entrenadas</button>
+          </div>
+          <div><label class="field-title" for="dataset-search">Buscar fotos</label>
+          <div class="search-field dataset-search-wrap">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input type="search" id="dataset-search" maxlength="128" placeholder="Buscar etiqueta o archivo…" aria-label="Buscar fotos">
+          </div></div>
+        </div>
+      </div>
+      <div id="dataset-grid" class="dataset-grid"></div>
+      <div class="dataset-more-wrap" id="dataset-more-wrap" hidden>
+        <button type="button" class="outline" id="dataset-more-btn">Mostrar más muestras</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="examples" aria-labelledby="examples-title">
+  <div class="dialog-head"><h2 id="examples-title">Añadir fotos con la misma etiqueta</h2>
+    <button class="icon-btn" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+          <div class="dropzone train-dropzone" id="train-dropzone">
+            <span class="source-icon"><svg aria-hidden="true"><use href="#upload"/></svg></span>
+            <p id="train-files-info" role="status">Arrastra fotos o selecciona una carpeta</p>
+            <div class="actions center-tight">
+              <label class="outline choose">Elegir fotos<input id="train-files" type="file" accept="image/*" multiple></label>
+              <label class="outline choose">Elegir carpeta<input id="train-folder" type="file" webkitdirectory multiple></label>
+            </div>
+            <div id="train-preview-strip" class="preview-strip"></div>
+          </div>
+
+          <form class="form-stack" id="sample-form">
+            <label>
+              ¿Qué aparece en las fotos?
+              <input id="train-label" maxlength="256" required aria-describedby="train-form-error" type="text" list="catalog-datalist" placeholder="Escribe un título o elemento">
+              <datalist id="catalog-datalist"></datalist>
+            </label>
+            <details><summary>Más detalles</summary><div class="field-grid">
+              <label>
+                Familia (opcional)
+                <input id="train-topic" maxlength="256" type="text" placeholder="Ej. Naturaleza, productos, arquitectura…">
+              </label>
+              <label>
+                Subtítulo / Detalle (opcional)
+                <input id="train-detail" maxlength="256" type="text" placeholder="Ej. Vista frontal, detalle de la hoja…">
+              </label>
+            </div>
+            <label>
+              Descripción visual para enseñar al modelo (opcional)
+              <textarea id="train-description" maxlength="2000" rows="2" placeholder="Describe colores, formas y rasgos distintivos."></textarea>
+            </label>
+            </details>
+            <div class="actions end">
+              <button type="submit" class="primary" id="btn-add-samples">
+                <svg aria-hidden="true"><use href="#check"/></svg> Guardar fotos
+              </button>
+            </div>
+            <p id="train-form-error" class="error" role="alert"></p>
+            <p id="train-form-ok" class="ok-msg" role="status"></p>
+          </form>
+
+</dialog>
+<dialog id="tester" aria-labelledby="test-title">
+  <div class="dialog-head"><h2 id="test-title">Clasificar una imagen</h2>
+    <button class="icon-btn" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+          <div class="actions wrap-actions">
+            <label class="outline choose">
+              <svg aria-hidden="true"><use href="#zoom"/></svg> Probar una foto
+              <input id="test-photo-input" type="file" accept="image/*">
+            </label>
+            <span id="test-photo-status" role="status" class="muted-small"></span>
+          </div>
+          <div id="test-results" class="test-results" hidden></div>
+
+</dialog>
+
+<!-- ==================== MODAL AJUSTES AVANZADOS ==================== -->
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="settings-title">Ajustes</h2>
+      </div>
+      <button type="button" id="close-settings" class="icon-btn" aria-label="Cerrar ajustes"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="preferences">
+      <label for="decider_profile">Revisión de fotos</label>
+      <select id="decider_profile">
+        <option value="rapido">Rápida</option>
+        <option value="equilibrado" selected>Equilibrada</option>
+        <option value="exhaustivo">Detallada</option>
+      </select>
+      <label class="switch-row"><input id="dedupe" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span><span>Evitar fotos repetidas</span></label>
+      <label class="switch-row"><input id="use_trained" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>Usar ejemplos guardados localmente</span></label>
+      <p>Procesamiento local, sin envío a la nube. El guardado de ejemplos es opcional en cada informe.</p>
+      <p>Antes de entrenar, instala llama-server y ejecuta <code>python descargar_modelos.py</code> en el entorno de la aplicación. Para comprobar los tres modelos sin conexión añade <code>--offline</code>.</p>
+      <label class="switch-row"><input id="pdf_protect" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span><span>Proteger el PDF contra cambios</span></label>
+    </div>
+    <details class="advanced" id="technical">
+      <summary>Opciones técnicas</summary>
+          <div class="engine-field">
+            <label for="engine">Clasificador</label>
+            <div class="engine-control">
+              <svg aria-hidden="true"><use href="#cpu"/></svg>
+                <select id="engine" aria-label="Clasificador">
+                  <option value="decider" selected>Mistral + Decider XHigh · máx. 5,1 GB RAM</option>
+                  <option value="decider_low">Mistral + Decider Low · máx. 3,9 GB RAM</option>
+                </select>
+              <span aria-hidden="true" id="engine-name"></span>
+              <svg aria-hidden="true"><use href="#chevron-down"/></svg>
+            </div>
+            <p class="ram-indicator" id="engine-ram-indicator" role="status">
+              <svg aria-hidden="true"><use href="#memory-stick"/></svg> <span id="engine-ram-text"></span>
+            </p>
+          </div>
+
+      <details class="adv-group" id="mcp-details">
+        <summary>Conexiones con asistentes (MCP)</summary>
+        <section class="workspace mcp-card">
+          <div class="mcp-head">
+            <div>
+              <div class="overline">MODEL CONTEXT PROTOCOL · V2.0</div>
+              <h2 class="panel-title"><svg aria-hidden="true"><use href="#plug"/></svg> Control total vía MCP</h2>
+              <p>Permite a un asistente clasificar, sugerir, exportar informes, gestionar el dataset, configurar el horario, entrenar modelos y leer telemetría en tiempo real.</p>
+            </div>
+            <button type="button" class="mcp-toggle" id="btn-mcp-toggle" disabled>
+              <span class="led"></span>
+              <span id="mcp-toggle-label">Consultando…</span>
+            </button>
+          </div>
+
+          <div class="mcp-endpoint-bar">
+            <code id="mcp-url">Consultando dirección…</code>
+            <button type="button" class="outline small-btn" id="btn-copy-mcp-url"><svg aria-hidden="true"><use href="#copy"/></svg> Copiar URL</button>
+          </div>
+
+          <p role="alert" id="mcp-error" class="error"></p>
+          <div class="tabs" role="tablist" aria-label="Cómo conectar el asistente">
+            <button type="button" class="tab active" data-mcp-tab="http">HTTP</button>
+            <button type="button" class="tab" data-mcp-tab="stdio">Comando</button>
+            <button type="button" class="tab" data-mcp-tab="prompt">Ejemplo</button>
+          </div>
+
+          <div class="mcp-tab-panel" id="mcp-panel-http">
+            <p class="muted-small">Pega esta configuración en tu cliente MCP mientras la web esté abierta (incluye trabajos, exportación, telemetría y entrenamiento):</p>
+            <pre class="code-box" id="mcp-config-http"></pre>
+            <button type="button" class="outline small-btn" id="btn-copy-http-cfg"><svg aria-hidden="true"><use href="#copy"/></svg> Copiar JSON HTTP</button>
+          </div>
+
+          <div class="mcp-tab-panel" id="mcp-panel-stdio" hidden>
+            <p class="muted-small">Para lanzar el servidor localmente por stdio (catálogo, fotos, dataset, horario, entrenamiento y pruebas sin abrir la web):</p>
+            <pre class="code-box" id="mcp-config-stdio"></pre>
+            <button type="button" class="outline small-btn" id="btn-copy-stdio-cfg"><svg aria-hidden="true"><use href="#copy"/></svg> Copiar JSON Stdio</button>
+          </div>
+
+          <div class="mcp-tab-panel" id="mcp-panel-prompt" hidden>
+            <p class="muted-small">Ejemplo de instrucción que puedes dar al asistente conectado:</p>
+            <pre class="code-box" id="mcp-prompt-example">Usa el servidor MCP docuforma:
+1. Comprueba RAM y estado con obtener_resumen_completo.
+2. Revisa el catálogo con listar_catalogo y las fotos pendientes con listar_fotos_disponibles.
+3. Inspecciona fotos con obtener_foto_preview y añade o edita muestras en lote.
+4. Lanza una clasificación con crear_trabajo_clasificacion (motor 'decider' o 'decider_low'), sigue su telemetría con estado_trabajo, pide sugerencias con sugerir_asignacion_trabajo y exporta con exportar_trabajo.
+5. Cuando quieras mejorar los modelos, llama a procesar_entrenamiento(segundo_plano=true).</pre>
+            <button type="button" class="outline small-btn" id="btn-copy-prompt"><svg aria-hidden="true"><use href="#copy"/></svg> Copiar instrucción</button>
+          </div>
+
+          <details class="mcp-details">
+            <summary id="mcp-tools-summary">Ver herramientas MCP disponibles</summary>
+            <ul id="mcp-tools-list" class="tools-list"></ul>
+          </details>
+
+          <div class="mcp-log-head">
+            <h3>Actividad MCP reciente</h3>
+            <button type="button" class="text-btn small-btn" id="btn-refresh-mcp"><svg aria-hidden="true"><use href="#refresh"/></svg> Actualizar</button>
+          </div>
+          <div id="mcp-logs" class="mcp-logs"></div>
+        </section>
+
+      </details>
+    </details>
+    <div class="actions between">
+      <button type="button" class="text-btn" id="reset-settings">Restablecer</button>
+      <button type="submit" class="primary">Guardar cambios</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ==================== LIGHTBOX INTERACTIVO ==================== -->
+<dialog id="lightbox" aria-labelledby="lightbox-title" class="lightbox">
+  <div class="lightbox-bar">
+    <div class="lightbox-title-group">
+      <strong id="lightbox-title"></strong>
+      <span class="lightbox-meta" id="lightbox-meta" hidden></span>
+    </div>
+    <button type="button" class="icon-btn" id="lightbox-close" aria-label="Cerrar vista ampliada"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="lightbox-stage">
+    <img id="lightbox-img" alt="">
+  </div>
+  <div class="lightbox-actions" id="lightbox-actions" hidden>
+    <div class="actions">
+      <button type="button" class="outline" id="lightbox-prev"><svg aria-hidden="true"><use href="#chevron-left"/></svg> Anterior</button>
+      <button type="button" class="outline" id="lightbox-next">Siguiente <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+    </div>
+    <button type="button" class="primary" id="lightbox-choose"><svg aria-hidden="true"><use href="#check"/></svg> Elegir esta foto</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
