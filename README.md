@@ -1,38 +1,38 @@
-![DocuForma · Informes fotográficos con IA local](docs/portada.png)
-
-<p align="center"><a href="#demostración">Demostración</a> · <a href="#arquitectura">Arquitectura</a> · <a href="#instalación">Instalación</a> · <a href="#pruebas">Pruebas</a> · <a href="PRIVACIDAD.md">Privacidad</a></p>
-
 # DocuForma
 
-**De una carpeta de fotos a un informe editable.** DocuForma lee los títulos de una plantilla, propone una imagen para cada sección y deja la decisión final en manos de quien prepara el informe. La clasificación y el aprendizaje se ejecutan en el equipo, sin enviar los documentos a una API externa.
+**Turn a folder of photos into an editable report.** DocuForma reads the headings in a document you provide, suggests an image for each section, and leaves the final decision to the person preparing the report. Classification and learning run locally on your computer; documents are not sent to an external API.
 
-## Demostración
+[![Demo](docs/button-demo.svg)](#demo) [![Install](docs/button-install.svg)](#installation) [![Architecture](docs/button-architecture.svg)](#architecture) [![Tests](docs/button-tests.svg)](#tests) [![Privacy](docs/button-privacy.svg)](PRIVACY.md)
 
-Una guía de paisajes necesita una fotografía de montaña, un lago, unas dunas y un bosque. La plantilla define esas cuatro categorías. Si el siguiente informe es un inventario, basta con cambiar los títulos.
+## Demo
 
-[![Revisión de la imagen propuesta para la ficha Montaña](docs/revision.png)](docs/revision.png)
+Upload your own DOCX or PDF and your own photos. DocuForma adapts to the headings and content of that document; it does not ship with a default template. The two example photos below are synthetic AI-generated illustrations, not customer work. They show plausible installation-inspection subjects; use your own files for actual reports.
 
-| 01 · Preparar el documento | 02 · Aprender de la revisión |
-| :--- | :--- |
-| [![Carga de una plantilla y cuatro imágenes](docs/inicio.png)](docs/inicio.png) | [![Biblioteca local con cuatro etiquetas de paisaje](docs/aprendizaje.png)](docs/aprendizaje.png) |
-| Los marcadores como `{{Montaña}}` indican dónde insertar cada foto. | El usuario elige qué ejemplos conservar y cuándo entrenar. |
+| Synthetic network-rack example | Synthetic electrical-closet example |
+| :---: | :---: |
+| ![Synthetic AI-generated demonstration photo of an organized network rack with patch panels, switches, and cabling; not a customer site](docs/demo-network-rack.png) | ![Synthetic AI-generated demonstration photo of an electrical power closet with distribution panels and conduit; not a customer site](docs/demo-power-closet.png) |
+| Example subject for a user-defined **network equipment** section. | Example subject for a user-defined **electrical installation** section. |
 
-*Capturas de la aplicación con ilustraciones de demostración. Pulsa en una imagen para ampliarla.*
+### Workflow overview
 
-## Arquitectura
+The graphic below is a static documentation diagram, not a screenshot of the running app. It shows the real user-directed workflow: bring your own document and photos, review and correct suggestions, then export; optional local learning uses examples you choose to save. DocuForma does not bundle a report template or seed a learning library.
+
+[![Static workflow diagram showing user file selection, human review of photo suggestions, and editable report export with optional user-directed local learning](docs/demo-workflow.svg)](docs/demo-workflow.svg)
+
+## Architecture
 
 **Python 3.13 · Flask · PyTorch · llama.cpp · JavaScript · PyMuPDF · python-docx**
 
-- **Importación.** [El conversor](web/conversion.py) identifica marcadores, encabezados e imágenes y genera una representación editable. Para convertir documentos no hace falta cargar los modelos.
-- **Clasificación multimodal.** [Mistral](motor/procesar_mistral.py) compara texto e imagen en un espacio vectorial común. [Decider](motor/decision_visual.py) revisa las candidatas y puede dejar una ficha vacía si ninguna encaja.
-- **Aprendizaje supervisado.** [El entrenamiento](motor/entrenar_mistral.py) ajusta un adaptador y dos clasificadores a partir de etiquetas propias. Los modelos base se mantienen intactos.
-- **Ejecución local.** [El servidor](web/app.py) separa los trabajos por sesión. [Los procesos de inferencia](web/processes.py) se turnan para limitar el uso simultáneo de memoria. El acceso MCP por HTTP está desactivado de inicio.
+- **Import.** [The converter](web/conversion.py) identifies markers, headings, and images and creates an editable representation. Models are not required to convert documents.
+- **Multimodal classification.** [Mistral](motor/procesar_mistral.py) compares text and images in a shared vector space. [Decider](motor/decision_visual.py) reviews candidate matches and can leave a section empty when nothing fits.
+- **Supervised learning.** [Training](motor/entrenar_mistral.py) fits an adapter and two classifiers using your own labels. Base models remain unchanged.
+- **Local execution.** [The server](web/app.py) separates jobs by session. [Inference processes](web/processes.py) take turns to limit concurrent memory use. MCP over HTTP is disabled by default.
 
-**Decisión de diseño:** el programa propone y la persona confirma. Así se puede corregir una asignación antes de exportar y evitar que una sugerencia automática se convierta por sí sola en un ejemplo de entrenamiento.
+**Design principle:** the software suggests; a person confirms. You can correct an assignment before export, and an automatic suggestion does not become a training example on its own.
 
-## Instalación
+## Installation
 
-Probado en Linux x86-64 con Python 3.13 (64 bits). Instala [uv](https://docs.astral.sh/uv/), LibreOffice (`soffice` en el PATH) y, para clasificación y aprendizaje, una versión reciente de [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) con `llama-server`, soporte multimodal y embeddings. Pon el ejecutable y sus bibliotecas en `bin/` o el PATH. Para escaneos instala Tesseract con los idiomas necesarios, preferentemente español e inglés.
+Tested on Linux x86-64 with 64-bit Python 3.13. Install [uv](https://docs.astral.sh/uv/), LibreOffice (`soffice` on `PATH`), and, for classification and learning, a recent [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) build with `llama-server`, multimodal, and embeddings support. Put its executable and libraries in `bin/` or on `PATH`. For scanned documents, install Tesseract with the required languages, preferably English and Spanish.
 
 ```sh
 uv venv --python 3.13 .venv
@@ -43,35 +43,35 @@ python descargar_modelos.py
 python iniciar_web.py
 ```
 
-La opción de uv selecciona versiones de PyPI y del índice oficial PyTorch CPU de `requirements.txt`; utiliza solo esos índices de confianza. En Windows PowerShell, sustituye la segunda línea por `.\.venv\Scripts\Activate.ps1`. Los lanzadores de Windows no están verificados en Windows nativo.
+The uv option resolves packages from PyPI and the official PyTorch CPU index declared in `requirements.txt`; use only those trusted indexes. In Windows PowerShell, replace the activation line with `.\\.venv\\Scripts\\Activate.ps1`. The Windows launchers have not been verified on native Windows.
 
-Entra en http://127.0.0.1:6767/ (puerto configurable con `DOCUFORMA_PORT`). En Linux, tras instalar, también puedes arrancar con `./iniciar_web.sh`. Usa una sola instancia por almacén. Para convertir sin clasificar puedes omitir el paso de descarga.
+Open http://127.0.0.1:6767/ (configure the port with `DOCUFORMA_PORT`). On Linux, after installation, you can also start the app with `./iniciar_web.sh`. Use one instance per data store. To convert without classification, you can skip the model download step.
 
-### Modelos
+### Models
 
-El instalador descarga aproximadamente 8 GB desde revisiones fijas de Hugging Face, sin enviar los documentos. Reutiliza archivos válidos y verifica el contenido antes de reemplazarlo. Si se corta una descarga, repite el comando. `python descargar_modelos.py --offline` comprueba la instalación sin red. Para instalar por separado, añade el nombre del motor:
+The installer downloads approximately 8 GB from pinned Hugging Face revisions; documents are not uploaded. It reuses valid files and verifies content before replacing them. If a download is interrupted, run the command again. `python descargar_modelos.py --offline` checks the installation without network access. To install engines separately, add the engine name:
 
-- `mistral-multimodal-embed-1b`: [Mistral Multimodal Embed](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B), incluido su código de procesamiento local.
-- `decider-2b`: [GGUF y proyector de visión](https://huggingface.co/mindchain/decider-2b-vision-GGUF).
-- `decider-4b`: [GGUF](https://huggingface.co/Mapika/decider-4b-GGUF) y [proyector BF16](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF).
+- `mistral-multimodal-embed-1b`: [Mistral Multimodal Embed](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B), including its local processing code.
+- `decider-2b`: [GGUF and vision projector](https://huggingface.co/mindchain/decider-2b-vision-GGUF).
+- `decider-4b`: [GGUF](https://huggingface.co/Mapika/decider-4b-GGUF) and [BF16 projector](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF).
 
-El entrenamiento utiliza los tres. Revisa las licencias y el código de los proveedores antes de usar los modelos. No añadas archivos de terceros no verificados a `modelos/`.
+Training uses all three. Review provider licenses and code before using the models. Do not add unverified third-party files to `modelos/`.
 
-## Crear un informe
+## Create a report
 
-1. Elige un documento. Para controlar dónde se insertan las fotos, escribe en Word un marcador por párrafo o celda, por ejemplo `{{Vista del jardín}}`, `{{Flor}}` y `{{Fruto}}`. Puedes repetir títulos. El texto y los estilos fuera de los marcadores se conservan mejor en DOCX.
-2. Sin marcadores, la aplicación busca imágenes, encabezados y, en último término, párrafos. En PDF se interpreta el texto, los marcadores y las imágenes y se reconstruye un Word editable. **No se garantiza una réplica del diseño del PDF**. Los escaneos, formas flotantes, tablas complejas y documentos protegidos pueden requerir una copia editable con marcadores explícitos.
-3. Añade fotos o utiliza las incluidas en un documento compatible. Pulsa **Clasificar fotos** y revisa las sugerencias antes de generar el Word y el PDF. También puedes usar **Solo convertir documento**. Límites de clasificación: 500 huecos, 2.000 fotos, 256 MiB por documento y 1 GiB por solicitud.
+1. Choose your own document. To control photo placement, add one marker per paragraph or table cell in Word, for example `{{Garden view}}`, `{{Flower}}`, and `{{Fruit}}`. Titles may be repeated. Text and styles outside markers are best preserved in DOCX.
+2. Without markers, the app looks for images, headings, and, as a last resort, paragraphs. For PDF, it reads text, markers, and images and reconstructs an editable Word document. **A replica of the PDF layout is not guaranteed.** Scans, floating shapes, complex tables, and protected documents may require an editable copy with explicit markers.
+3. Add your photos or use photos already present in a compatible document. Select **Classify photos**, then review suggestions before generating Word and PDF output. You can also select **Convert document only**. Classification limits: 500 slots, 2,000 photos, 256 MiB per document, and 1 GiB per request.
 
-## Aprendizaje local
+## Local learning
 
-En **Aprendizaje**, añade fotos con una etiqueta por grupo. Usa títulos consistentes con los del informe. También puedes autorizar el guardado de selecciones confirmadas al exportar. No es necesario guardar ejemplos para generar un informe. Corrige etiquetas contradictorias en la biblioteca: esas fotos se excluyen hasta resolver el conflicto.
+In **Learning**, add photos with one label per group. Use titles consistent with your report. You can also authorize saving confirmed selections when exporting. Saving examples is not required to generate a report. Resolve contradictory labels in the library; conflicting photos are excluded until the conflict is fixed.
 
-Pulsa **Entrenar ahora** o configura una hora con el servidor en marcha. Se ajustan un adaptador y clasificadores sobre vectores visuales, no los pesos base. Puedes añadir clases y volver a entrenar. Una clase no permite distinguir alternativas; usa varias clases y fotos variadas y evalúa con imágenes nuevas. En Ajustes activa **Usar ejemplos guardados localmente** para aplicar lo aprendido al informe. La calidad depende de los ejemplos y la claridad de los títulos.
+Select **Train now** or set a training time while the server is running. Training fits an adapter and classifiers on visual vectors, not the base weights. You can add classes and retrain. One class cannot distinguish alternatives; use multiple classes and varied photos, then evaluate with new images. In Settings, enable **Use locally saved examples** to apply learning to a report. Results depend on the examples and how clearly the headings describe the categories.
 
-Lee [Privacidad y publicación](PRIVACIDAD.md) antes de usar datos sensibles o publicar cambios. MCP por HTTP está desactivado al inicio; para STDIO local usa `python iniciar_mcp.py`.
+Read [Privacy and publication](PRIVACY.md) before using sensitive data or publishing changes. MCP over HTTP starts disabled; for local STDIO, run `python iniciar_mcp.py`.
 
-## Pruebas
+## Tests
 
 ```sh
 uv pip install pytest
@@ -79,4 +79,4 @@ python -m pytest -q
 DOCUFORMA_TEST_MODELS=1 python -m pytest -q
 ```
 
-La segunda ejecución incluye entrenamiento e inferencia y necesita los modelos, llama-server y LibreOffice. Las pruebas generan sus propias imágenes y documentos.
+The second run includes training and inference and requires the models, llama-server, and LibreOffice. Tests generate their own images and documents.
